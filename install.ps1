@@ -28,23 +28,24 @@ try {
             if (Test-Path -LiteralPath $candidate) { Copy-Item -LiteralPath $candidate -Destination $save; break }
         }
     }
-    foreach ($name in @('nagashar.py','nagashar.ico','nagashar_icon.png','citadel.png','arcane.png','README.md','VERSION.txt')) {
+    foreach ($name in @('run.py','nagashar.ico','nagashar_icon.png','citadel.png','arcane.png','README.md','VERSION.txt')) {
         $from = Join-Path $source $name
         $to = Join-Path $dest $name
         if ($from -ne $to) { Copy-Item -LiteralPath $from -Destination $to -Force }
     }
+    Copy-Item -LiteralPath (Join-Path $source 'nagashar') -Destination (Join-Path $dest 'nagashar') -Recurse -Force
     $shell = New-Object -ComObject WScript.Shell
     $desktop = [Environment]::GetFolderPath('DesktopDirectory')
     $shortcut = $shell.CreateShortcut((Join-Path $desktop 'Нагашар.lnk'))
     $shortcut.TargetPath = $python
-    $shortcut.Arguments = '"' + (Join-Path $dest 'nagashar.py') + '"'
+    $shortcut.Arguments = '"' + (Join-Path $dest 'run.py') + '"'
     $shortcut.WorkingDirectory = $dest
     $shortcut.IconLocation = (Join-Path $dest 'nagashar.ico') + ',0'
-    $shortcut.Description = 'Нагашар — Gothic Edition 1.5.3'
+    $shortcut.Description = 'Нагашар — Gothic Edition 1.6.0'
     $shortcut.Save()
     Write-Host 'Готово! Ярлык «Нагашар» создан на рабочем столе.' -ForegroundColor Green
     Write-Host "Папка приложения и сохранения: $dest"
-    Start-Process -FilePath $python -ArgumentList ('"' + (Join-Path $dest 'nagashar.py') + '"') -WorkingDirectory $dest
+    Start-Process -FilePath $python -ArgumentList ('"' + (Join-Path $dest 'run.py') + '"') -WorkingDirectory $dest
     exit 0
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red

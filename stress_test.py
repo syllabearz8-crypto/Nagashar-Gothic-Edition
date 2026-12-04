@@ -1,4 +1,4 @@
-"""Массовая проверка движка Gothic Edition 1.5.3."""
+"""Массовая проверка движка Gothic Edition 1.6.0."""
 from nagashar import Engine, FLOORS, CENTER, STARTS, BOSS_ROOMS, MINIBOSS_ROOMS, BONUS_ROOMS, PASSAGE_COUNT, fightdist, room_layer_room
 import json
 from collections import Counter

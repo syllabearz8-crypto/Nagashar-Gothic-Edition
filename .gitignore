@@ -30,3 +30,6 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# BMad tooling (installed via npx skills; project artifacts live in _bmad-output/)
+_bmad/

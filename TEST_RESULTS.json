@@ -6,8 +6,8 @@
   "minimum_key_fights": {
     "3": 34560
   },
-  "version": "1.5.3",
-  "unit_tests": 13,
+  "version": "1.6.0",
+  "unit_tests": 28,
   "gui_smoke_test": "passed",
   "migration_from_1_5_2": "passed",
   "unique_destinations_both_borders": "passed"

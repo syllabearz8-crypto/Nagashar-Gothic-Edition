@@ -1,10 +1,10 @@
-﻿# Nagashar Gothic Edition 1.5.3 — publish to a private GitHub repository
+﻿# Nagashar Gothic Edition 1.6.0 — publish to a private GitHub repository
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 $RepoName = "Nagashar-Gothic-Edition"
-$ExpectedVersion = "1.5.3"
+$ExpectedVersion = "1.6.0"
 
 function Require-Command([string]$Name, [string]$InstallHint) {
     if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
@@ -26,8 +26,8 @@ try {
 
     Push-Location $PSScriptRoot
     try {
-        if (-not (Test-Path ".\nagashar.py") -or -not (Test-Path ".\VERSION.txt")) {
-            throw "Не найдены nagashar.py и VERSION.txt. Запускайте скрипт из распакованной папки проекта."
+        if (-not (Test-Path ".\run.py") -or -not (Test-Path ".\nagashar") -or -not (Test-Path ".\VERSION.txt")) {
+            throw "Не найдены run.py, пакет nagashar и VERSION.txt. Запускайте скрипт из распакованной папки проекта."
         }
 
         # Read UTF-8 explicitly. Extract only the semantic version, not the whole
